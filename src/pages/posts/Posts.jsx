@@ -23,7 +23,6 @@ const Posts = () => {
             ...form, 
             [name] : finalValue
         })
-        
     }
 
 

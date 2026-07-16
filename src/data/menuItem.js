@@ -15,19 +15,6 @@ export const menuItems=[
         icon:FileText
 
     },
-        {
-        id:2,
-        title:"List",
-        name:"posts",
-        icon:FileText
-
-    },
-        {
-        id:2,
-        title:"Demo",
-        name:"posts",
-        icon:FileText
-
-    }
+       
 ]
 
