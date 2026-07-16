@@ -1,6 +1,14 @@
 import { Newspaper, FileText } from "lucide-react";
+import {menuItems} from "../../data/menuItem.js"
 
-export default function Sidebar() {
+
+export default function Sidebar({selected,changeSelected}) {
+
+  function handleClick(id){
+    changeSelected(id)
+  }
+
+
   return (
     <aside className="w-64 min-h-screen bg-slate-900 text-white flex flex-col">
       {/* Logo */}
@@ -10,22 +18,20 @@ export default function Sidebar() {
         </h1>
       </div>
 
-      {/* Menu */}
+      
       <nav className="flex-1 px-4 py-6">
         <ul className="space-y-2">
-          <li>
-            <div className="flex items-center gap-3 rounded-lg px-4 py-3 bg-blue-600 cursor-pointer">
-              <Newspaper size={20} />
-              <span className="font-medium">Blogs</span>
+          {menuItems.map((item,key)=>{
+              return (
+          <li key={key} onClick={()=>handleClick(item.id)}>
+            <div className={`flex items-center gap-3 rounded-lg px-4 py-3 ${selected==item.id ?"bg-blue-500": "bg-blue-900"} cursor-pointer`}>
+              <item.icon size={20} />
+              <span className="font-medium">{item.title}</span>
             </div>
           </li>
 
-          <li>
-            <div className="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer transition-all duration-200">
-              <FileText size={20} />
-              <span className="font-medium">Posts</span>
-            </div>
-          </li>
+              )
+          })}
         </ul>
       </nav>
 

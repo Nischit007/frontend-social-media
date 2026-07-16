@@ -1,12 +1,10 @@
 import React from 'react'
 
-const Blogs = ({haha,handleData}) => {
-
-    handleData("hehe")
+const Blogs = () => {
     
   return (
     <>
-
+      This is blog section
     </>
  
     

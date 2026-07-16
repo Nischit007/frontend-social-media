@@ -1,0 +1,17 @@
+            title:"",
+            description:"",
+
+
+
+
+            ...form,
+            [e.target.name]: e.target.value,
+
+            log(form)
+
+
+
+
+
+            name:title
+            
