@@ -5,14 +5,16 @@ export const menuItems=[
         id:1,
         title:"Blogs",
         name:"blogs",
-        icon:Newspaper
-
+        icon:Newspaper,
+        nav:"/blogs",
     },
+    
     {
         id:2,
         title:"Posts",
         name:"posts",
-        icon:FileText
+        icon:FileText,
+        nav:"/posts",
 
     },
        

@@ -1,11 +1,14 @@
 import { Newspaper, FileText } from "lucide-react";
 import {menuItems} from "../../data/menuItem.js"
+import { useNavigate } from "react-router-dom";
 
 
 export default function Sidebar({selected,changeSelected}) {
-
-  function handleClick(id){
+  const navigate = useNavigate();
+  
+  function handleClick(id,nav){
     changeSelected(id)
+    navigate(`/${nav}`)
   }
 
 
@@ -23,7 +26,7 @@ export default function Sidebar({selected,changeSelected}) {
         <ul className="space-y-2">
           {menuItems.map((item,key)=>{
               return (
-          <li key={key} onClick={()=>handleClick(item.id)}>
+          <li key={key} onClick={()=>handleClick(item.id,item.nav)}>
             <div className={`flex items-center gap-3 rounded-lg px-4 py-3 ${selected==item.id ?"bg-blue-500": "bg-blue-900"} cursor-pointer`}>
               <item.icon size={20} />
               <span className="font-medium">{item.title}</span>

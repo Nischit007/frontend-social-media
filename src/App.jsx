@@ -5,6 +5,7 @@ import PostsUsingrRef from './pages/posts/PostUsingrRef.jsx'
 import {menuItems} from "./data/menuItem.js"
 import Post from './pages/posts/Posts.jsx'
 import { blogDatas } from "./data/blogData.js"
+import { Routes, Route, Navigate } from "react-router-dom";
 
 const App = () => {
     const [selected,setSelected]=useState(1)
@@ -20,13 +21,15 @@ const App = () => {
     }
 
 
-    
-
-
   return (
     <div className='flex'>
         <Sidebar  changeSelected={changeSelected} selected={selected} className="w-[30%]"/>
-        {selected ==1 ?<Blogs blogData={blogData} /> :   <Post getPostData={getPostData} className="w-[70%]"/>} 
+        <Routes>
+           <Route path="/" element={<Navigate to="/blogs" replace />} />
+          <Route path="/blogs" element={<Blogs blogData={blogData} />} />
+          <Route path="/posts" element={<Post getPostData={getPostData} />} />
+        </Routes>
+        {/* {selected ==1 ?<Blogs blogData={blogData} /> :   <Post getPostData={getPostData} className="w-[70%]"/>}  */}
        
       
     </div>
