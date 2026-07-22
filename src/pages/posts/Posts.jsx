@@ -1,7 +1,7 @@
 import { LogIn } from "lucide-react";
 import React, { useState } from "react";
 
-const Posts = () => {
+const Posts = ({getPostData}) => {
 
     const [form,setForm]=useState({
          title:"",
@@ -28,7 +28,8 @@ const Posts = () => {
 
     function handleSubmit(e){
             e.preventDefault(); 
-            console.log(form);
+            
+            getPostData(form)
 
             // after submit the value need to be blank
             setForm({
