@@ -1,13 +1,15 @@
 import { LogIn } from "lucide-react";
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
-const Posts = ({getPostData}) => {
+const Posts = () => {
 
     const [form,setForm]=useState({
          title:"",
         description:"",
         hashtag:[],
     })
+
+    const getPostData=useContext(getPostData);
 
     function handleChange(e){
         let {name,value} =e.target;
