@@ -1,10 +1,13 @@
 import { Newspaper, FileText } from "lucide-react";
 import {menuItems} from "../../data/menuItem.js"
 import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import BlogContext from "../../hook/BlogContext.jsx";
 
 
-export default function Sidebar({selected,changeSelected}) {
+export default function Sidebar() {
   const navigate = useNavigate();
+   const {selected,changeSelected} = useContext(BlogContext);
   
   function handleClick(id,nav){
     changeSelected(id)

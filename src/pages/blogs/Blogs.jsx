@@ -1,4 +1,5 @@
 import { useContext } from "react";
+import BlogContext from "../../hook/BlogContext";
 
 const Blogs = () => {
                         const colors = [
@@ -10,7 +11,7 @@ const Blogs = () => {
                     "bg-indigo-100 text-indigo-700"
                   ];
 
-                  const blogData=useContext(blogData)
+                  const { blogData } = useContext(BlogContext);
     
                   console.log(blogData);
                   

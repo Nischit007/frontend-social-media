@@ -1,5 +1,6 @@
 import { LogIn } from "lucide-react";
 import React, { useContext, useState } from "react";
+import BlogContext from "../../hook/BlogContext";
 
 const Posts = () => {
 
@@ -8,8 +9,10 @@ const Posts = () => {
         description:"",
         hashtag:[],
     })
+    
+    const { getPostData } = useContext(BlogContext);
 
-    const getPostData=useContext(getPostData);
+                    
 
     function handleChange(e){
         let {name,value} =e.target;

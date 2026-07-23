@@ -9,19 +9,12 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import BlogProvider from './hook/BlogProvider.jsx'
 
 const App = () => {
-    const [selected,setSelected]=useState(1)
-
-    function changeSelected(id){
-      setSelected(id)
-      console.log(id); 
-    }
-
 
 
   return (
   
     <div className='flex'>
-        <Sidebar  changeSelected={changeSelected} selected={selected} className="w-[30%]"/>
+        <Sidebar   className="w-[30%]"/>
         <Routes>
            <Route path="/" element={<Navigate to="/blogs" replace />} />
           <Route path="/blogs" element={<Blogs  />} />

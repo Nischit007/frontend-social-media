@@ -9,9 +9,18 @@ const BlogProvider = ({children}) => {
     }
 
 
+     const [selected,setSelected]=useState(1)
+
+    function changeSelected(id){
+      setSelected(id)
+      console.log(id); 
+    }
+
+
+
   return (
-        <BlogContext.Provider value={{blogData,getPostData}}>
-        {{children}}
+        <BlogContext.Provider value={{blogData,getPostData,selected,changeSelected}}>
+        {children}
         </BlogContext.Provider>
     )
 }
