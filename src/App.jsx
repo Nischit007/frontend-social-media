@@ -1,29 +1,40 @@
-import React, { useState } from 'react'
-import Sidebar from './component/layout/SideBar'
-import Blogs from './pages/blogs/Blogs'
-import PostsUsingrRef from './pages/posts/PostUsingrRef.jsx'
-import {menuItems} from "./data/menuItem.js"
-import Post from './pages/posts/Posts.jsx'
-
 import { Routes, Route, Navigate } from "react-router-dom";
-import BlogProvider from './hook/BlogProvider.jsx'
+
+import Blogs from "./pages/blogs/Blogs";
+import Post from "./pages/posts/Posts";
+import Auth from "./pages/auth/Auth";
+
+import Layout from "./Layout";
+import ProtectedRoute from "./ProtectedRoute";
 
 const App = () => {
-
-
   return (
-  
-    <div className='flex'>
-        <Sidebar   className="w-[30%]"/>
-        <Routes>
-           <Route path="/" element={<Navigate to="/blogs" replace />} />
-          <Route path="/blogs" element={<Blogs  />} />
-          <Route path="/posts" element={<Post  />} />
-        </Routes>
-        {/* {selected ==1 ?<Blogs blogData={blogData} /> :   <Post getPostData={getPostData} className="w-[70%]"/>}  */} 
-    </div>
+    <Routes>
 
-  )
-}
+      {/* Public Route */}
 
-export default App
+      <Route path="/auth" element={<Auth />} />
+
+      {/* Protected Routes */}
+
+      <Route
+        element={
+          <ProtectedRoute>
+            <Layout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Navigate to="/blogs" replace />} />
+
+        <Route path="/blogs" element={<Blogs />} />
+
+        <Route path="/posts" element={<Post />} />
+      </Route>
+
+      <Route path="*" element={<Navigate to="/blogs" replace />} />
+
+    </Routes>
+  );
+};
+
+export default App;
